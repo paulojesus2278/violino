@@ -100,7 +100,7 @@
    },
    {
    "titulo": "Pirastas do Caribe",
-   "pasta": "PirastasdoCaribe/",
+   "pasta": "PiratasdoCaribe/",
    "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png", "pagina-5.png", "pagina-6.png"],
    "musicxml": "partitura.mxl",
    "partitura": "partitura.json",
