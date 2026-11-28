@@ -97,5 +97,14 @@
     "partitura": "partitura.json",
     "calib": "calib.json",
     "violino": "violino.png"
+   },
+   {
+   "titulo": "Pirastas do Caribe",
+   "pasta": "Pirastas do Caribe/",
+   "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png", "pagina-5.png", "pagina-6.png",],
+   "musicxml": "partitura.mxl",
+   "partitura": "partitura.json",
+   "calib": "calib.json",
+   "violino": "violino.png"
    }
  ]
