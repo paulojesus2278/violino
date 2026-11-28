@@ -1,6 +1,7 @@
 [
     {
     "titulo": "Suzuki 1 - Twinkle, Twinkle",
+    "grupo": "Método Suzuki",
     "pasta": "suzuki1/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png"],
     "musicxml": "partitura.mxl",
@@ -10,6 +11,7 @@
     }, 
     {
     "titulo": "Suzuki 2 - Lightly Row",
+    "grupo": "Método Suzuki",    
     "pasta": "suzuki2/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png"],
     "musicxml": "partitura.mxl",
@@ -19,6 +21,7 @@
     }, 
     {
     "titulo": "Suzuki 3 - Song of the Wind",
+    "grupo": "Método Suzuki",    
     "pasta": "suzuki3/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png"],
     "musicxml": "partitura.mxl",
@@ -28,6 +31,7 @@
     },
     {
     "titulo": "Suzuki 4 - Go Tell Aunt Rhody",
+    "grupo": "Método Suzuki",    
     "pasta": "suzuki4/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png"],
     "musicxml": "partitura.mxl",
@@ -37,6 +41,7 @@
     }, 
     {
     "titulo": "Suzuki 5 - O Come, Little C.",
+    "grupo": "Método Suzuki",    
     "pasta": "suzuki5/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png"],
     "musicxml": "partitura.mxl",
@@ -46,6 +51,7 @@
     }, 
     {
     "titulo": "Suzuki 6 - May Song",
+    "grupo": "Método Suzuki",    
     "pasta": "suzuki6/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png"],
     "musicxml": "partitura.mxl",
@@ -55,6 +61,7 @@
     },   
     {
     "titulo": "Suzuki 8 - Allegro",
+    "grupo": "Método Suzuki",    
     "pasta": "suzuki8/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png"],
     "musicxml": "partitura.mxl",
@@ -64,6 +71,7 @@
    },   
    {
     "titulo": "Suzuki 9 - Perpetual Motion",
+    "grupo": "Método Suzuki",   
     "pasta": "suzuki9/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png", "pagina-5.png"],
     "musicxml": "partitura.mxl",
@@ -73,6 +81,7 @@
    },   
    {
     "titulo": "Suzuki 10 - Allegretto",
+    "grupo": "Método Suzuki",   
     "pasta": "suzuki10/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png", "pagina-5.png"],
     "musicxml": "partitura.mxl",
@@ -82,6 +91,7 @@
   },
   {
    "titulo": "Suzuki 13 - Minuet 1",
+   "grupo": "Método Suzuki",   
    "pasta": "suzuki13/",
    "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png", "pagina-5.png"],
    "musicxml": "partitura.mxl",
@@ -91,6 +101,7 @@
    },
    {
     "titulo": "Suzuki 14 - Minuet 2",
+    "grupo": "Método Suzuki",   
     "pasta": "suzuki14/",
     "paginas": ["pagina-1.png", "pagina-2.png", "pagina-3.png", "pagina-4.png", "pagina-5.png", "pagina-6.png", "pagina-7.png", "pagina-8.png", "pagina-9.png", "pagina-10.png"],
     "musicxml": "partitura.mxl",
