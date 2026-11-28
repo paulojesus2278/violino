@@ -58,6 +58,7 @@ button.lv.o[aria-checked=true],button.lv.o[aria-checked=true]:hover{color:#1a1a1
 .hist .bar i{display:block}.hist .bar i.g{background:#2e9e5b}.hist .bar i.o{background:#f5900c}.hist .bar i.r{background:#d32f2f}
 .hist .cur .bar{outline:3px solid var(--ac);outline-offset:2px}.hist .cur span{font-weight:700}
 [hidden]{display:none!important}
+#cong{background:#1f7a43;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px;font:700 17px/1.3 Poppins,system-ui,sans-serif;text-align:center}
 </style></head><body>
 <h1>Estudo de violino</h1>
 <div class="card"><label>Escolha a música<select id="sel"><option value="">Carregando lista...</option></select></label></div>
@@ -82,8 +83,9 @@ button.lv.o[aria-checked=true],button.lv.o[aria-checked=true]:hover{color:#1a1a1
 
 <div id="msg" role="status">Escolha a música e clique em Começar.</div>
 </div></div></div>
+<div id="cong" role="status" hidden></div>
 <div class="card" id="res" tabindex="-1" role="region" aria-label="Resultado e progresso" hidden></div>
-<div class="card controls" id="extra"><button id="bEnd" class="alt">Ver resultado</button><button id="bHist" class="alt">Meu progresso</button><div id="xMsg" role="status" style="flex-basis:100%;font:600 14px Poppins,system-ui,sans-serif;min-height:1.2em"></div></div>
+<div class="card controls" id="extra"><button id="bHist" class="alt">Ver meu progresso</button></div>
 <script>
 const $=id=>document.getElementById(id);
 const OPEN={G:55,D:62,A:69,E:76},STR=['G','D','A','E'];
@@ -94,12 +96,12 @@ let cal=null,vio=null,pages=[],ev=[],idx=0,hold=0,run=false,ctx,an,buf;
 /* ---------- resultado e histórico (guardado no aparelho do aluno) ----------
    Para cada nota, vale a PRIMEIRA vez que o aluno a tocou de forma estável:
    verde (g), laranja (o) ou vermelho (r; inclui tocar outra nota). */
-let res=[],onset=0,cbuf=[],carry=null,lastCents=0,LVL=1,sessTitle='';
+let res=[],onset=0,cbuf=[],carry=null,lastCents=0,LVL=1,sessTitle='',endQuiet=0;
 const HKEY='historico_v1',LVN=['1 (iniciante)','2 (intermediário)','3 (avançado)'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pct=x=>Math.round(100*x.g/Math.max(1,x.g+x.o+x.r));
 const band=c=>{const a=Math.abs(c);return a<=TOL?0:a<=Math.min(2*TOL,50)?1:2};
-function resetFirst(c){onset=0;cbuf=[];carry=c}
+function resetFirst(c){onset=0;cbuf=[];carry=c;endQuiet=0}
 function trackFirst(near,cents,e){
   const r=res[idx];if(!r||r.f)return;
   /* logo depois de trocar de nota o aluno ainda pode estar soando a anterior: não conta */
@@ -193,6 +195,12 @@ function renderPanel(o){
   h+='<p class="lcap"><span>O histórico fica guardado só neste aparelho e neste navegador.</span></p><div class="navbtns">'
     +'<button id="rClear" class="alt">Apagar histórico</button></div>';
   box.innerHTML=h;box.hidden=false;if(!run)$('main').hidden=true;
+  const cg=$('cong');
+  if(o.cur&&!o.partial&&o.cur.g+o.cur.o+o.cur.r>0){
+    const n=H.filter(x=>x.p===title&&!x.pt).length;
+    cg.textContent=n<=1?'Parabéns! Você terminou esta peça pela primeira vez! 🎉':`Parabéns! Esta é a ${n}ª vez que você terminou esta peça! 🎉`;
+    cg.hidden=false;
+  }else cg.hidden=true;
   const ag=$('rAgain');if(ag)ag.onclick=()=>$('bGo').click();
   const cs=$('rClose');if(cs)cs.onclick=()=>{box.hidden=true;$('main').hidden=false;window.scrollTo(0,0)};
   const cl=$('rClear');let armed=false;
@@ -201,7 +209,7 @@ function renderPanel(o){
     try{localStorage.removeItem(HKEY)}catch(_){}
     renderPanel({title,lvl});
   };
-  box.scrollIntoView({block:'start'});
+  (cg.hidden?box:cg).scrollIntoView({block:'start'});
   box.focus({preventScroll:true});
 }
 let sessRec=null,sessSaved=true;
@@ -625,11 +633,11 @@ function loop(ts){
     if(!f||r<peak*.5||(r>prevR*1.6&&r>.02))dipped=true;
   }
   prevR=r;
-  if(!f||!e){hist=[];sm=null;hold=0;onset=0;cbuf=[];if(!f)carry=null;$('heard').textContent='–';$('cents').textContent='';if(ts-lastHeard>250)setLights(null);return}
+  if(!f||!e){hist=[];sm=null;hold=0;onset=0;cbuf=[];if(!f)carry=null;if(e&&idx>=ev.length-1&&res[idx]&&res[idx].f&&++endQuiet>=10){finish(false);return}$('heard').textContent='–';$('cents').textContent='';if(ts-lastHeard>250)setLights(null);return}
   hist.push(69+12*Math.log2(f/A));if(hist.length>7)hist.shift();
   const med=[...hist].sort((x,y)=>x-y)[hist.length>>1];
   sm=(sm===null||Math.abs(med-sm)>.7)?med:sm+(med-sm)*.2;
-  const near=Math.round(sm),cents=Math.round((sm-e.midi)*100);lastCents=cents;
+  const near=Math.round(sm),cents=Math.round((sm-e.midi)*100);lastCents=cents;endQuiet=0;
   $('heard').textContent=nm(near);
   const cd=Math.round(cents/5)*5,cc=Math.max(-50,Math.min(50,cents));
   $('cents').textContent=(cd>0?'+':'')+cd+' cents';
@@ -690,6 +698,12 @@ async function prepare(){
   if(!refineLayout(SC,tops))normalizePages(L);
   if(pages.length<L.npages)scoreWarn.push(`A partitura tem ${L.npages} página(s), mas só ${pages.length} imagem(ns) foram colocadas. A barra some onde faltar página.`);
   BP=barParams();
+  { /* o fim é a última nota da primeira vez que se chega ao último compasso (repetição do início não conta) */
+    const lastMi=Math.max(...SC.seq.map(x=>x[0]));
+    let p=SC.seq.findIndex(x=>x[0]===lastMi);
+    while(p+1<SC.seq.length&&SC.seq[p+1][0]===lastMi)p++;
+    SC.seq=SC.seq.slice(0,p+1);
+  }
   ev=SC.seq.map(([mi,ei])=>{
     const info=evInfo(mi,ei);
     return {midi:Math.min(...SC.per[mi][ei].pitches),mi,ei,info,page:info.page,hide:info.page>pages.length};
@@ -721,7 +735,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('bGo').onclick=async()=>{
   let stage='mic';
   try{
-    run=false;scoreMsg('');$('res').hidden=true;$('main').hidden=false;$('xMsg').textContent='';keepAwake();
+    run=false;scoreMsg('');$('res').hidden=true;$('main').hidden=false;$('cong').hidden=true;keepAwake();
     if(!window.isSecureContext||!navigator.mediaDevices)throw Error('Microfone indisponível: a página precisa abrir por https:// (ou localhost). Endereço atual: '+location.protocol);
     say('Pedindo acesso ao microfone...');
     await mic();
@@ -738,17 +752,6 @@ $('bGo').onclick=async()=>{
 };
 $('bSkip').onclick=()=>{wait=false;cancelLock();if(idx<ev.length-1){markSkip();idx++;resetFirst(null);show()}};
 $('bPrev').onclick=()=>{wait=false;cancelLock();if(idx>0){idx--;resetFirst(null);show()}};
-$('bEnd').onclick=()=>{
-  const xm=t=>{$('xMsg').textContent=t};xm('');
-  if(!run){
-    if(sessRec)finish(!!sessRec.pt);
-    else xm('Clique em Começar e toque algumas notas para ver o resultado.');
-    return;
-  }
-  const s=summarize();
-  if(s.g+s.o+s.r<3){xm('Toque pelo menos 3 notas antes de ver o resultado.');return}
-  finish(true);
-};
 $('bHist').onclick=()=>{
   const i=$('sel').value,t=i!==''&&lista[i]?lista[i].titulo:'';
   renderPanel({title:t,lvl:LVL});
