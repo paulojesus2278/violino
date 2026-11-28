@@ -13,9 +13,9 @@
   "notes": {}
  },
  "bar": {
-  "width": 26.0,
+  "width": 50.0,
   "color": "#FF8C00",
-  "alpha": 0.4,
+  "alpha": 0.05,
   "pad": 15,
   "anchor": "before",
   "gap": 2.0
