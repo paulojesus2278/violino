@@ -1,0 +1,38 @@
+{
+ "pages": [
+  "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\pagina-1.png",
+  "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\pagina-2.png",
+  "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\pagina-3.png",
+  "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\pagina-4.png",
+  "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\pagina-5.png",
+  "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\pagina-6.png"
+ ],
+ "adjust": {
+  "pages": {},
+  "systems": {},
+  "notes": {}
+ },
+ "bar": {
+  "width": 4.0,
+  "color": "#f40101",
+  "alpha": 1.0,
+  "pad": 15,
+  "anchor": "before",
+  "gap": 2.0,
+  "pad_top": 10.2,
+  "pad_bot": 71.7
+ },
+ "page_lead": 0.0,
+ "musicxml": "C:\\Users\\paulo\\Desktop\\PROJETO VIOLINO AUTOMATO\\APLICATIVO SITE\\pecas\\PiratasdoCaribe\\partitura.mxl",
+ "place": {
+  "x": 127.264,
+  "y": 764.541,
+  "scale": 0.555
+ },
+ "crop": [
+  0.01778,
+  0.05633,
+  0.98582,
+  0.18246
+ ]
+}
